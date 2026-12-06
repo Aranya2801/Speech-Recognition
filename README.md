@@ -2,6 +2,7 @@
 
 <img src="banner.svg" alt="Speech Recognition" width="100%"/>
 
+[![tests](https://github.com/Aranya2801/Speech-Recognition/actions/workflows/tests.yml/badge.svg)](https://github.com/Aranya2801/Speech-Recognition/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5EEAD4.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CTC-ee4c2c.svg)](speechrec/models.py)
