@@ -1,0 +1,6 @@
+{
+  "name": "gru_mct",
+  "params": 1372363,
+  "best_val_wer": 10.24,
+  "train_minutes": 29.1
+}

@@ -1,0 +1,6 @@
+{
+  "name": "bigru_clean",
+  "params": 1928971,
+  "best_val_wer": 0.77,
+  "train_minutes": 38.0
+}

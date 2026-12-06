@@ -1,0 +1,6 @@
+{
+  "name": "bigru_matched",
+  "params": 1928971,
+  "best_val_wer": 1.23,
+  "train_minutes": 48.6
+}

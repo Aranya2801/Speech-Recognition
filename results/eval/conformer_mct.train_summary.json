@@ -1,0 +1,6 @@
+{
+  "name": "conformer_mct",
+  "params": 2055883,
+  "best_val_wer": 0.67,
+  "train_minutes": 41.6
+}

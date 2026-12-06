@@ -1,0 +1,6 @@
+{
+  "name": "bigru_short",
+  "params": 1928971,
+  "best_val_wer": 3.03,
+  "train_minutes": 24.0
+}

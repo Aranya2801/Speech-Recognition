@@ -1,0 +1,6 @@
+{
+  "name": "bigru_sa",
+  "params": 1928971,
+  "best_val_wer": 1.65,
+  "train_minutes": 40.0
+}

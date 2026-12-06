@@ -1,0 +1,6 @@
+{
+  "name": "loso_jackson",
+  "params": 1928971,
+  "best_val_wer": 1.9,
+  "train_minutes": 20.0
+}
