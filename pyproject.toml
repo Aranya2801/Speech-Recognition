@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speechrec"
+version = "2.0.0"
+description = "Connected-digit speech recognition with CTC: noise robustness and speaker generalisation on FSDD"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aranya Ghosh" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.1",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn>=0.27"]
+report = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "httpx>=0.27", "ruff>=0.4", "fastapi>=0.110", "matplotlib>=3.7"]
+
+[tool.setuptools]
+packages = ["speechrec"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741", "B905"]

@@ -5,47 +5,18 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
-htmlcov/
 .coverage
 
-# Node
-node_modules/
-.next/
-out/
-.turbo/
-
-# Env
-.env
-.env.*
-!.env.example
-
-# Data
+# data and training output (results/ and checkpoints/ are kept)
 data/
-models/
-*.pt
-*.bin
-*.onnx
-chroma_data/
-minio_data/
-postgres_data/
-redis_data/
+runs/
 *.wav
-*.mp3
-*.flac
-!frontend/public/**
+*.pt
+!checkpoints/*.pt
 
-# IDE
+# editors / OS
 .vscode/
 .idea/
 *.swp
 .DS_Store
-
-# Logs
-*.log
-logs/
-
-# Build
-dist/
-build/
