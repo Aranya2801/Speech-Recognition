@@ -1,46 +1,36 @@
-.PHONY: up down build logs backend-shell frontend-shell migrate revision seed test lint fmt clean
+.PHONY: install data test lint train eval report experiments serve clean
 
-up:
-	docker compose up -d --build
+install:
+	pip install -e ".[dev,serve]"
 
-down:
-	docker compose down
-
-build:
-	docker compose build
-
-logs:
-	docker compose logs -f --tail=200
-
-backend-shell:
-	docker compose exec backend bash
-
-frontend-shell:
-	docker compose exec frontend sh
-
-migrate:
-	docker compose exec backend alembic upgrade head
-
-revision:
-	docker compose exec backend alembic revision --autogenerate -m "$(m)"
-
-seed:
-	docker compose exec backend python -m app.scripts.seed_demo_data
+data:
+	bash scripts/fetch_fsdd.sh
 
 test:
-	docker compose exec backend pytest -v --cov=app --cov-report=term-missing
-
-test-local:
-	cd backend && pytest -v --cov=app --cov-report=term-missing
+	pytest -q
 
 lint:
-	cd backend && ruff check app && black --check app && mypy app
-	cd frontend && npm run lint
+	ruff check speechrec tests scripts
 
-fmt:
-	cd backend && black app && ruff check --fix app
-	cd frontend && npm run format
+# make train CONFIG=configs/bigru_mct.yaml
+CONFIG ?= configs/bigru_mct.yaml
+train: data
+	python -m speechrec.train $(CONFIG)
+
+# make eval RUN=bigru_mct
+RUN ?= bigru_mct
+eval:
+	python -m speechrec.evaluate runs/$(RUN)/best.pt
+
+report:
+	python scripts/make_report.py
+
+experiments:
+	bash scripts/run_experiments.sh
+
+serve:
+	python -m speechrec.serve --checkpoint checkpoints/conformer_mct.pt
 
 clean:
-	docker compose down -v --remove-orphans
+	rm -rf runs .pytest_cache .ruff_cache
 	find . -type d -name __pycache__ -exec rm -rf {} +

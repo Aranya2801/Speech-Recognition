@@ -1,28 +1,7 @@
-# Security Policy
+# Security
 
-## Reporting a Vulnerability
+If you find a security problem, please email aranyaghoshriku2801@gmail.com instead of opening a public issue.
 
-If you discover a security vulnerability, please **do not** open a public
-GitHub issue. Instead, email the maintainers privately (see repository
-contact details) with:
+The web demo (`python -m speechrec.serve`) is meant for local use. It binds to 127.0.0.1 by default, has no authentication and keeps nothing on disk: each uploaded WAV is decoded in memory and discarded. Uploads are capped at 10 MB. If you put it on a public host, add authentication and rate limiting in front of it.
 
-1. A description of the vulnerability and its potential impact
-2. Steps to reproduce
-3. Any suggested remediation
-
-We aim to acknowledge reports within 72 hours and to ship a fix or
-mitigation plan within 30 days for confirmed high-severity issues.
-
-## Scope notes specific to this project
-
-- **Voice commands** (`app/services/voice_commands`): this subsystem can
-  launch applications and open URLs on the host machine. It must never be
-  exposed on a server that isn't the user's own device. See
-  `docs/user-guide.md`.
-- **Recordings contain sensitive audio** (meetings, interviews, personal
-  notes). MinIO and Postgres should be encrypted at rest in any
-  multi-tenant or cloud deployment — see `docs/deployment.md`.
-- **LLM providers**: when `LLM_PROVIDER` is set to a cloud provider
-  (OpenAI/Anthropic/Gemini), transcript content is sent to that provider's
-  API. Use `LLM_PROVIDER=local` (Ollama) for fully offline/private
-  deployments.
+Checkpoints are loaded with `torch.load(..., weights_only=False)` because they store the training config next to the weights. Only load checkpoints you trust.
