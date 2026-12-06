@@ -1,0 +1,17 @@
+# bigru_mct plus babble (built from the other training speakers) and synthetic
+# reverberation in training. Babble and reverb are then no longer unseen at test
+# time, so this run shows how much of the gap comes from never having heard them.
+name: bigru_matched
+split: standard
+seed: 1
+model: {arch: bigru, d_model: 192, layers: 3, dropout: 0.15}
+train: {epochs: 15, utts_per_epoch: 4000, batch_size: 32, lr: 1.5e-3, warmup_steps: 300}
+augment:
+  speed: [0.9, 1.0, 1.1]
+  specaug: true
+  noise_prob: 0.6
+  snr_range: [0, 25]
+  noises: [white, pink, babble]
+  reverb_prob: 0.3
+  rt60_range: [0.2, 1.0]
+val_utts: 500

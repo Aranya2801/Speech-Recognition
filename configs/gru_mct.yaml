@@ -1,0 +1,8 @@
+# Unidirectional GRU: can run streaming, only 20 ms of lookahead from the conv front end.
+name: gru_mct
+split: standard
+seed: 1
+model: {arch: gru, d_model: 256, layers: 3, dropout: 0.15}
+train: {epochs: 15, utts_per_epoch: 4000, batch_size: 32, lr: 1.5e-3, warmup_steps: 300}
+augment: {speed: [0.9, 1.0, 1.1], specaug: true, noise_prob: 0.6, snr_range: [0, 25], noises: [white, pink]}
+val_utts: 500

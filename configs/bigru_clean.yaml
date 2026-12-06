@@ -1,0 +1,8 @@
+# BiGRU-CTC trained on clean synthetic utterances only, no augmentation.
+name: bigru_clean
+split: standard
+seed: 1
+model: {arch: bigru, d_model: 192, layers: 3, dropout: 0.15}
+train: {epochs: 15, utts_per_epoch: 4000, batch_size: 32, lr: 1.5e-3, warmup_steps: 300}
+augment: {}
+val_utts: 500

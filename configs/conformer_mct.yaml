@@ -1,0 +1,8 @@
+# Small Conformer (4 blocks, d=144) with the same multi-condition recipe.
+name: conformer_mct
+split: standard
+seed: 1
+model: {arch: conformer, d_model: 144, layers: 4, heads: 4, kernel: 15, dropout: 0.1}
+train: {epochs: 15, utts_per_epoch: 4000, batch_size: 32, lr: 1.0e-3, warmup_steps: 500}
+augment: {speed: [0.9, 1.0, 1.1], specaug: true, noise_prob: 0.6, snr_range: [0, 25], noises: [white, pink]}
+val_utts: 500

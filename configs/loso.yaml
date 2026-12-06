@@ -1,0 +1,10 @@
+# Leave-one-speaker-out recipe: bigru_mct, trained for half as many utterances
+# to keep six folds affordable on a CPU. Run with --set split=speaker:<name>.
+# With split=standard it is the matching control (bigru_short).
+name: bigru_short
+split: standard
+seed: 1
+model: {arch: bigru, d_model: 192, layers: 3, dropout: 0.15}
+train: {epochs: 10, utts_per_epoch: 3000, batch_size: 32, lr: 1.5e-3, warmup_steps: 300}
+augment: {speed: [0.9, 1.0, 1.1], specaug: true, noise_prob: 0.6, snr_range: [0, 25], noises: [white, pink]}
+val_utts: 500
