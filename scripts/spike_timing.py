@@ -48,7 +48,8 @@ def timing(ckpt, data, n=600):
             rel_start.append(t - s)
     rel = np.array(rel_end) * 1000
     rs = np.array(rel_start) * 1000
-    return {"name": cfg["name"], "utts": used, "spikes": len(rel), "inside_digit_pct": round(100 * inside / len(rel), 1),
+    return {"name": cfg["name"], "utts": used, "spikes": len(rel),
+            "inside_digit_pct": round(100 * inside / len(rel), 1),
             "ms_after_digit_start_median": round(float(np.median(rs)), 1),
             "ms_after_digit_end_median": round(float(np.median(rel)), 1),
             "ms_after_digit_end_p10": round(float(np.percentile(rel, 10)), 1),

@@ -105,12 +105,10 @@ def fig_loso(evals):
     ax.bar([i + w / 2 + 0.01 for i in x], noisy, w, color="#f47230", label="babble, 10 dB")
     if "bigru_short" in evals:
         ax.axhline(wer(evals["bigru_short"], "clean"), color=INK2, lw=1, ls="--")
-        ax.text(len(spk) - 0.5, wer(evals["bigru_short"], "clean"), "  seen speakers, clean",
-                color=INK2, fontsize=8, va="bottom", ha="right")
     ax.set_xticks(list(x), spk)
     ax.set_ylabel("digit error rate (%)")
-    ax.set_title("held-out speaker", color=INK, fontsize=10, loc="left")
-    ax.legend(fontsize=9)
+    ax.set_title("held-out speaker\ndashed: control run, all speakers seen, clean", color=INK, fontsize=10, loc="left")
+    ax.legend(fontsize=9, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.12))
     fig.savefig(FIG / "loso.png")
     plt.close(fig)
 
@@ -169,7 +167,7 @@ def tables(evals) -> str:
     out = []
     models = [m for m in MAIN if m in evals]
     head = ["model", "params", "clean"] + [f"white {s}" for s in (10, 0)] + [f"pink {s}" for s in (10, 0)] + \
-           [f"babble {s}" for s in (10, 0)] + ["reverb 0.6 s", "RTF"]
+           [f"babble {s}" for s in (10, 0)] + ["reverb 0.6 s"]
     out.append("| " + " | ".join(head) + " |")
     out.append("|" + "---|" * len(head))
     for m in models:
@@ -178,7 +176,7 @@ def tables(evals) -> str:
         cells = [LABEL[m], f"{e['params'] / 1e6:.2f}M", f"{wer(e, 'clean'):.2f} ({lo:.2f}-{hi:.2f})"]
         for kind in ("white", "pink", "babble"):
             cells += [f"{wer(e, f'{kind}@{s}'):.2f}" for s in (10, 0)]
-        cells += [f"{wer(e, 'reverb@0.6'):.2f}", f"{e['rtf_1thread']:.3f}"]
+        cells += [f"{wer(e, 'reverb@0.6'):.2f}"]
         out.append("| " + " | ".join(cells) + " |")
 
     out.append("\nFull grid (digit error rate %, SER % in brackets)\n")

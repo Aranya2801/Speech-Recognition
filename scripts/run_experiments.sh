@@ -27,6 +27,7 @@ queue_b() {
   train_eval configs/gru_mct.yaml
   train_eval configs/bigru_sa.yaml
   train_eval configs/gru_mct.yaml train.epochs=30 name=gru_mct_long
+  train_eval configs/loso.yaml   # bigru_short, the control for the held-out-speaker runs
   for spk in nicolas theo yweweler; do train_eval configs/loso.yaml "split=speaker:$spk" "name=loso_$spk"; done
 }
 
