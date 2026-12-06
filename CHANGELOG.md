@@ -1,19 +1,16 @@
 # Changelog
 
-All notable changes to this project are documented here. Format loosely
-follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+## 2.0.0 - 2026-12-06
 
-## [1.0.0] - 2026-01-15
+Rewrote the repository around a recognizer that actually runs. Before this, the repo held only a README, compose files and a mockup screenshot for a much larger platform that was never implemented; those are gone.
 
-### Added
-- Initial public release.
-- Real-time + offline ASR via Faster-Whisper.
-- Speaker diarization (pyannote.audio) + voice biometrics (SpeechBrain ECAPA-TDNN).
-- Emotion detection (wav2vec2 SER) with 6-class output.
-- Meeting Intelligence (minutes, decisions, action items) and Podcast Intelligence (chapters, highlights, keywords).
-- RAG over personal voice memory via ChromaDB + pluggable LLM providers (OpenAI, Anthropic, Gemini, local/Ollama).
-- Multi-agent assistant (speech/voice-command, search, translation, summarization, memory, general agents).
-- Live translation (7 languages) and voice command framework.
-- Wake word detection framework (openWakeWord).
-- Next.js dashboard: live capture, transcripts, assistant chat, analytics.
-- Full Docker Compose stack, GitHub Actions CI/CD, Prometheus/Grafana monitoring.
+Added
+- `speechrec` package: connected-digit synthesis from FSDD, log-mel features, white/pink/babble noise, synthetic reverberation, speed perturbation, SpecAugment, BiGRU / GRU / Conformer CTC models, greedy and prefix beam decoding, S/D/I scoring.
+- Experiment configs, a script that reruns every experiment, and the evaluation outputs in `results/`.
+- Leave-one-speaker-out evaluation over all six FSDD speakers.
+- `speechrec.infer` command line tool and a small FastAPI + browser microphone demo.
+- Test suite (runs offline on synthetic audio), Dockerfile.
+
+## 1.0.0 - 2026-01-15
+
+- First commit: README and configuration only.

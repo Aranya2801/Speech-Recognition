@@ -45,15 +45,15 @@
     Aranya
   </text>
   <text x="80" y="158" font-family="'Space Grotesk', 'Segoe UI', sans-serif" font-size="20" font-weight="500" fill="#5EEAD4">
-    Speech Recognition AI
+    Speech Recognition
   </text>
 
   <!-- tagline -->
   <text x="80" y="245" font-family="'Inter', 'Segoe UI', sans-serif" font-size="16.5" fill="#8B92A0">
-    Real-time transcription · speaker diarization · emotion detection · voice biometrics
+    Connected-digit recognition with CTC · BiGRU, GRU and Conformer · trained from scratch on a CPU
   </text>
   <text x="80" y="270" font-family="'Inter', 'Segoe UI', sans-serif" font-size="16.5" fill="#8B92A0">
-    meeting &amp; podcast intelligence · RAG over your voice memory · multi-agent voice assistant
+    noise and reverberation stress tests · leave-one-speaker-out evaluation · browser demo
   </text>
 
   <!-- corner accent -->
